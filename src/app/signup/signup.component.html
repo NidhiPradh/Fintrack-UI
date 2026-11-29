@@ -1,0 +1,133 @@
+
+<div class="signup-page">
+
+  <div class="card signup-card shadow-lg border-0">
+
+    <div class="card-body p-4 p-md-5">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+
+        <h2 class="fw-bold text-primary">
+          Create Account
+        </h2>
+
+        <p class="text-muted">
+          Join FinTrack and manage your finances
+        </p>
+
+      </div>
+
+      <form #signupForm="ngForm"
+            (ngSubmit)="onSubmit(signupForm)">
+
+        <!-- Full Name -->
+        <div class="mb-3">
+
+          <label for="fullName" class="form-label fw-semibold">
+            Full Name
+          </label>
+
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="form-control form-control-lg"
+            placeholder="Enter your full name"
+            [(ngModel)]="user.fullName"
+            required
+            minlength="3"
+            #fullName="ngModel"
+            [class.is-invalid]="fullName.invalid && fullName.touched">
+
+          <div class="invalid-feedback">
+            Please enter your full name (minimum 3 characters).
+          </div>
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+
+          <label for="email" class="form-label fw-semibold">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control form-control-lg"
+            placeholder="Enter your email"
+            [(ngModel)]="user.email"
+            required
+            email
+            #email="ngModel"
+            [class.is-invalid]="email.invalid && email.touched">
+
+          <div class="invalid-feedback">
+            Please enter a valid email address.
+          </div>
+
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+
+          <label for="password" class="form-label fw-semibold">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control form-control-lg"
+            placeholder="Create a password"
+            [(ngModel)]="user.password"
+            required
+            minlength="8"
+            #password="ngModel"
+            [class.is-invalid]="password.invalid && password.touched">
+
+          <div class="invalid-feedback">
+            Password must contain at least 8 characters.
+          </div>
+
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid mt-4">
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg"
+            [disabled]="signupForm.invalid">
+
+            Create Account
+
+          </button>
+
+        </div>
+
+      </form>
+
+      <!-- Sign In Link -->
+      <div class="text-center mt-4">
+
+        <span class="text-muted">
+          Already have an account?
+        </span>
+
+        <a routerLink="/signin"
+           class="text-primary fw-semibold text-decoration-none ms-1">
+          Sign In
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
